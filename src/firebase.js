@@ -12,7 +12,9 @@ const firebaseConfig = {
   appId: "1:968996749835:web:1ea1141b7bf641d883bd0e",
   measurementId: "G-PRJ67JP9MR"
 };
-
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
