@@ -17,8 +17,8 @@ export const isFirebaseConfigured = Boolean(
 );
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
 export const db = getFirestore(app);
-
 export const analyticsReady = isSupported().then((supported) =>
   supported ? getAnalytics(app) : null
 );
