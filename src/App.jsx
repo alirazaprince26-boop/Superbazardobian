@@ -7,7 +7,14 @@ import {
   Home, LayoutGrid, User, BriefcaseBusiness, CalendarDays, Menu, X,
   Building2, Truck, Laptop, Shirt, Sofa, Bike, BadgeCheck
 } from 'lucide-react';
-import { auth, googleProvider, isFirebaseConfigured } from './firebase.js';
+import {
+  signInWithPopup,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail
+} from 'firebase/au
 import { signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber } from 'firebase/auth';
 
 const areas = ['Dobian', 'Swabi', 'Yar Hussain', 'Shwa Adda', 'Bazrgi', 'Sara China', 'Haryan', 'Nazar', 'Ismaila', 'Turlandi', 'Other Areas'];
@@ -44,7 +51,36 @@ function AuthScreen({ onDone }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [recaptcha, setRecaptcha] = useState(null);
+const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
 
+async function emailLogin() {
+  try {
+    setBusy(true);
+    const result = await signInWithEmailAndPassword(
+      auth, email.trim(), password
+    );
+    onDone(result.user);
+  } catch (e) {
+    setMessage(e.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function emailSignup() {
+  try {
+    setBusy(true);
+    const result = await createUserWithEmailAndPassword(
+      auth, email.trim(), password
+    );
+    onDone(result.user);
+  } catch (e) {
+    setMessage(e.message);
+  } finally {
+    setBusy(false);
+  }
+}
   async function googleLogin() {
     if (!isFirebaseConfigured) { setMessage('Firebase setup required: add your project config in src/firebase.js first.'); return; }
     try {
@@ -91,7 +127,30 @@ function AuthScreen({ onDone }) {
       {!confirmation ? <button className="primary-btn full" onClick={sendOtp} disabled={busy}><Phone size={18}/> Continue with Mobile OTP</button> :
         <><label className="field-label">SMS verification code</label><input className="plain-input" value={otp} onChange={e=>setOtp(e.target.value)} placeholder="Enter 6-digit OTP" inputMode="numeric"/><button className="primary-btn full" onClick={verifyOtp} disabled={busy}>Verify OTP</button></>}
       <div className="or"><span/>OR<span/></div>
-      <button className="google-btn full" onClick={googleLogin} disabled={busy}><b className="google-g">G</b> Continue with Google</button>
+      <div className="email-login">
+  <input
+    type="email"
+    placeholder="Enter Email Address"
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+  />
+
+  <input
+    type="password"
+    placeholder="Enter Password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+  />
+
+  <button className="primary-btn full" onClick={emailLogin} disabled={busy}>
+    Login with Email
+  </button>
+
+  <button className="primary-btn full" onClick={emailSignup} disabled={busy}>
+    Create New Account
+  </button>
+</div>
+<button className="google-btn full" onClick={googleLogin} disabled={busy}><b className="google-g">G</b> Continue with Google</button>
       <div id="recaptcha-container"/>
       {message && <p className="notice">{message}</p>}
       <p className="tiny muted">By continuing, you agree to our Terms & Privacy Policy.</p>
