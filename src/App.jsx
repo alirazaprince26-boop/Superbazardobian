@@ -7,6 +7,7 @@ import {
   Home, LayoutGrid, User, BriefcaseBusiness, CalendarDays, Menu, X,
   Building2, Truck, Laptop, Shirt, Sofa, Bike, BadgeCheck
 } from 'lucide-react';
+
 import {
   signInWithPopup,
   RecaptchaVerifier,
@@ -14,9 +15,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail
-} from 'firebase/au
-import { signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber } from 'firebase/auth';
-
+} from 'firebase/auth';
 const areas = ['Dobian', 'Swabi', 'Yar Hussain', 'Shwa Adda', 'Bazrgi', 'Sara China', 'Haryan', 'Nazar', 'Ismaila', 'Turlandi', 'Other Areas'];
 const categories = [
   ['Electronics', Laptop], ['Fashion', Shirt], ['Home & Living', Sofa],
